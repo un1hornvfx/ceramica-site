@@ -132,7 +132,7 @@
             const items=[];while(i<lines.length&&/^- /.test(lines[i].trim())){items.push(lines[i].trim().slice(2));i++;}
             const palette=items.filter(x=>/#(?:[0-9a-fA-F]{6})/.test(x));
             if(palette.length===items.length){out+=palette.map(item=>{const m=item.match(/^([^:]+):\s*(.*)$/);const colors=[...(m?.[2].matchAll(/#[0-9a-fA-F]{6}/g)||[])].map(x=>x[0]);return `<div class="palette-row"><strong>${inline(m?.[1]||item)}</strong><span class="palette-swatches">${colors.map(c=>`<i title="${c}" style="background:${c}"></i>`).join('')}</span><code>${colors.join(' · ')}</code></div>`;}).join('');}
-            else {const isCheck=items.some(x=>/^\[ \]/.test(x));out+=`<ul class="${isCheck?'interactive-check':''}">${items.map((x,n)=>isCheck?'<li><input type="checkbox" id="check-'+sectionId+'-'+n+'"><label for="check-'+sectionId+'-'+n+'">'+inline(x.replace(/^\[ \]\s*/,''))+'</label></li>':'<li>'+inline(x)+'</li>').join('')}</ul>';}
+            else {const isCheck=items.some(x=>/^\[ \]/.test(x));out+=`<ul class="${isCheck?'interactive-check':''}">${items.map((x,n)=>isCheck?'<li><input type="checkbox" id="check-'+sectionId+'-'+n+'"><label for="check-'+sectionId+'-'+n+'">'+inline(x.replace(/^\[ \]\s*/,''))+'</label></li>':'<li>'+inline(x)+'</li>').join('')}</ul>`;}
             continue;
           }
           if(/^> /.test(line)){out+=`<blockquote>${inline(line.slice(2))}</blockquote>`;i++;continue;}
